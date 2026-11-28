@@ -17,7 +17,9 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3">Автомобілі в наявності</h1>
-        <a href="{{ route('cars.create') }}" class="btn btn-primary">+ Додати авто</a>
+        @auth
+            <a href="{{ route('cars.create') }}" class="btn btn-primary">+ Додати авто</a>
+        @endauth
     </div>
 
     <form method="GET" action="{{ route('cars.index') }}" class="row g-2 mb-3">
@@ -68,7 +70,9 @@
                 <th>{!! $sortLink('price', 'Ціна, $') !!}</th>
                 <th>Опції</th>
                 <th>{!! $sortLink('featuresCount', 'К-сть опцій') !!}</th>
-                <th>Дії</th>
+                @auth
+                    <th>Дії</th>
+                @endauth
             </tr>
             </thead>
             <tbody>
@@ -97,13 +101,15 @@
                         @endforelse
                     </td>
                     <td>{{ $car->features_count }}</td>
-                    <td>
-                        <a href="{{ route('cars.edit', $car) }}" class="btn btn-sm btn-outline-primary">Редагувати</a>
-                    </td>
+                    @auth
+                        <td>
+                            <a href="{{ route('cars.edit', $car) }}" class="btn btn-sm btn-outline-primary">Редагувати</a>
+                        </td>
+                    @endauth
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" class="text-center text-muted">Автомобілі не знайдено.</td>
+                    <td colspan="{{ auth()->check() ? 9 : 8 }}" class="text-center text-muted">Автомобілі не знайдено.</td>
                 </tr>
             @endforelse
             </tbody>

@@ -36,21 +36,25 @@
 
             <p class="mb-3">{{ $car->description ?? '—' }}</p>
 
-            <a href="{{ route('cars.translations.edit', $car) }}" class="btn btn-sm btn-outline-primary">
-                Редагувати переклади
-            </a>
+            @auth
+                <a href="{{ route('cars.translations.edit', $car) }}" class="btn btn-sm btn-outline-primary">
+                    Редагувати переклади
+                </a>
+            @endauth
         </div>
     </div>
 
     <div class="d-flex gap-2 mt-3">
-        <a href="{{ route('cars.edit', $car) }}" class="btn btn-primary">Редагувати</a>
+        @auth
+            <a href="{{ route('cars.edit', $car) }}" class="btn btn-primary">Редагувати</a>
 
-        <form method="POST" action="{{ route('cars.destroy', $car) }}"
-              onsubmit="return confirm('Видалити це авто?')">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="btn btn-danger">Видалити</button>
-        </form>
+            <form method="POST" action="{{ route('cars.destroy', $car) }}"
+                  onsubmit="return confirm('Видалити це авто?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger">Видалити</button>
+            </form>
+        @endauth
 
         <a href="{{ route('cars.index') }}" class="btn btn-outline-secondary">Повернутися до списку</a>
     </div>

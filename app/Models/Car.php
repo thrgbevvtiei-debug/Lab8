@@ -6,6 +6,7 @@ use App\Enums\FuelType;
 use App\Enums\Transmission;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -20,6 +21,7 @@ class Car extends Model
         'fuel_type',
         'transmission',
         'color',
+        'user_id',
     ];
 
     protected $casts = [
@@ -29,6 +31,12 @@ class Car extends Model
         'fuel_type'    => FuelType::class,
         'transmission' => Transmission::class,
     ];
+
+    /** Користувач, який додав авто. */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     public function translations(): HasMany
     {
