@@ -28,10 +28,13 @@
     </style>
 
     <h1>Блог</h1>
-    <p>
-        <a href="{{ route('blog.admin') }}">Адміністрування</a> ·
-        <a href="{{ route('filters.index') }}">Довідник міток</a>
-    </p>
+
+    @auth
+        <p>
+            <a href="{{ route('blog.admin') }}">Адміністрування</a> ·
+            <a href="{{ route('filters.index') }}">Довідник міток</a>
+        </p>
+    @endauth
 
     <nav class="blog-filters d-flex flex-wrap gap-2 my-3">
         <a href="{{ route('blog.index') }}"

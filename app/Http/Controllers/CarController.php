@@ -45,7 +45,12 @@ class CarController extends Controller
     {
         $data = $request->validated();
 
-        $car = Car::create(Arr::except($data, ['features']));
+        // Запам'ятовуємо, хто додав авто (маршрут закритий middleware auth)
+        $car = Car::create([
+            ...Arr::except($data, ['features']),
+            'user_id' => auth()->id(),
+        ]);
+
         $car->features()->sync($data['features'] ?? []);
 
         return redirect()->route('cars.index')->with('success', 'Авто успішно додано.');
